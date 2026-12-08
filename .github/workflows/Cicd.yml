@@ -1,0 +1,34 @@
+# This is the workflow that will be displayed on Actions
+name: CICD
+
+# Manual click
+on:
+  workflow_dispatch:
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        run: echo "Code clone from the GitHub"
+
+  build:
+    runs-on: ubuntu-latest
+    needs: code
+    steps:
+      - name: Build the Docker container
+        run: echo "docker container build"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Test the container
+        run: echo "Testing the Container"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Deploy the container
+        run: echo "Docker Compose deploy the app"
